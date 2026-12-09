@@ -1,0 +1,814 @@
+[
+  {
+    "at": "2026-12-08T00:56:25",
+    "name": "preregistration_presample",
+    "hypothesis": "setup",
+    "what": "Claims G1 and G2, universe, folds and rule of the 1996-2007 blind test, written before its data were pulled.",
+    "numbers": {
+      "sha256": "cb85b0cd51ef2ef7570cdb84dce30bb6762b39abb62daf368a8f48543475e2d6"
+    }
+  },
+  {
+    "at": "2026-12-08T01:09:48",
+    "name": "deviation: blind-sample open interest pulled",
+    "hypothesis": "setup",
+    "what": "The first 2008-2025 fetch pulled opvold with SELECT *, so 1996-2007 files held open interest as well as volume, which the registration allows only after the freeze. Found by code review; the twelve files and meta/secnmd.parquet (which held name rows after 2025-04-22) were deleted unopened and are pulled again with volume only and effect_date <= 2025-04-22. Open interest is not an input of G1 or G2."
+  },
+  {
+    "at": "2026-12-08T01:59:35",
+    "name": "bridge_optionmetrics",
+    "hypothesis": "setup",
+    "what": "OptionMetrics' 30-day implied vol against the development source's, 2008 to 2025-04-22.",
+    "numbers": {
+      "om_std": {
+        "symbol_days": 48777,
+        "mean_difference": 0.003546884629336716,
+        "correlation": 0.9974826599698413,
+        "gate_passes": true
+      },
+      "om_chain": {
+        "symbol_days": 48590,
+        "mean_difference": -0.003932444348429032,
+        "correlation": 0.9987420126231474,
+        "gate_passes": true
+      }
+    }
+  },
+  {
+    "at": "2026-12-08T03:12:36",
+    "name": "presample rehearsal (seen years)",
+    "hypothesis": "setup",
+    "what": "The run on 2008-2017 in place of the blind sample. Seen years: it checks the code, it is not evidence.",
+    "numbers": {
+      "G1": {
+        "gain": 0.08334903844921386,
+        "p_holm": 7.120823123980174e-07,
+        "folds": 30
+      },
+      "G2": {
+        "gain": 0.01982271056757308,
+        "p_holm": 0.18408880919812864,
+        "folds": 30
+      }
+    },
+    "verdict": "G1 CONFIRMED, G2 NOT CONFIRMED"
+  },
+  {
+    "at": "2026-12-08T03:24:52",
+    "name": "presample rehearsal (seen years)",
+    "hypothesis": "setup",
+    "what": "The run on 2008-2017 in place of the blind sample. Seen years: it checks the code, it is not evidence.",
+    "numbers": {
+      "G1": {
+        "gain": 0.08334903844921386,
+        "p_holm": 7.120823123980174e-07,
+        "folds": 30
+      },
+      "G2": {
+        "gain": 0.01982271056757308,
+        "p_holm": 0.18408880919812864,
+        "folds": 30
+      }
+    },
+    "verdict": "G1 CONFIRMED, G2 NOT CONFIRMED"
+  },
+  {
+    "at": "2026-12-08T03:35:16",
+    "name": "presample rehearsal (seen years)",
+    "hypothesis": "setup",
+    "what": "The run on 2008-2017 in place of the blind sample. Seen years: it checks the code, it is not evidence.",
+    "numbers": {
+      "G1": {
+        "gain": 0.08334903844921386,
+        "p_holm": 7.120823123980174e-07,
+        "folds": 30
+      },
+      "G2": {
+        "gain": 0.01982271056757308,
+        "p_holm": 0.18408880919812864,
+        "folds": 30
+      }
+    },
+    "verdict": "G1 CONFIRMED, G2 NOT CONFIRMED"
+  },
+  {
+    "at": "2026-12-08T03:38:38",
+    "name": "bridge_optionmetrics",
+    "hypothesis": "setup",
+    "what": "OptionMetrics' 30-day implied vol against the development source's, 2008 to 2025-04-22.",
+    "numbers": {
+      "om_std": {
+        "symbol_days": 48777,
+        "mean_difference": 0.003546884629336716,
+        "correlation": 0.9974826599698413,
+        "gate_passes": true
+      },
+      "om_chain": {
+        "symbol_days": 48590,
+        "mean_difference": -0.003932444348429032,
+        "correlation": 0.9987420126231474,
+        "gate_passes": true
+      }
+    }
+  },
+  {
+    "at": "2026-12-08T03:38:55",
+    "name": "presample_freeze",
+    "hypothesis": "setup",
+    "what": "Run code, bridge and inputs of the blind run hashed into presample_freeze.json (59 files).",
+    "numbers": {
+      "sha256": "20bfff1cf53dbc536712d3824d9e9c01504a6610b92f4fee1815bc0afbecef2d"
+    }
+  },
+  {
+    "at": "2026-12-08T03:56:18",
+    "name": "presample run started",
+    "hypothesis": "presample",
+    "what": "Every frozen check passed; the blind-sample files are opened next. This is the one run, whatever happens after."
+  },
+  {
+    "at": "2026-12-08T03:56:25",
+    "name": "presample claims",
+    "hypothesis": "presample",
+    "what": "G1 and G2 scored; the reported comparisons follow.",
+    "numbers": {
+      "G1": {
+        "gain": 0.055114163771877334,
+        "se": 0.003911770595257028,
+        "p": 6.256149943790547e-07,
+        "p_holm": 1.2512299887581094e-06,
+        "folds_better": 38,
+        "folds": 38
+      },
+      "G2": {
+        "gain": 0.014835219734026983,
+        "se": 0.011234693036994411,
+        "p": 0.22319875343049345,
+        "p_holm": 0.22319875343049345,
+        "folds_better": 20,
+        "folds": 38
+      }
+    },
+    "verdict": "G1 CONFIRMED, G2 NOT CONFIRMED"
+  },
+  {
+    "at": "2026-12-08T03:58:17",
+    "name": "presample run",
+    "hypothesis": "presample",
+    "what": "The blind test, scored once on 38 folds.",
+    "numbers": {
+      "G1": {
+        "gain": 0.055114163771877334,
+        "se": 0.003911770595257028,
+        "p": 6.256149943790547e-07,
+        "p_holm": 1.2512299887581094e-06,
+        "folds_better": 38,
+        "folds": 38
+      },
+      "G2": {
+        "gain": 0.014835219734026983,
+        "se": 0.011234693036994411,
+        "p": 0.22319875343049345,
+        "p_holm": 0.22319875343049345,
+        "folds_better": 20,
+        "folds": 38
+      }
+    },
+    "verdict": "G1 CONFIRMED, G2 NOT CONFIRMED"
+  },
+  {
+    "at": "2026-12-08T14:20:46",
+    "name": "breadth 2008-2025",
+    "hypothesis": "breadth",
+    "what": "G1 and G2 on the whole universe (unseen names, seen years: not a blind test).",
+    "numbers": {
+      "G1": {
+        "gain": 0.09522046403833716,
+        "se": 0.012673482740845898,
+        "p_holm": 0.00013681414324956363,
+        "folds_better": 59,
+        "folds": 59
+      },
+      "G2": {
+        "gain": 0.03711717061012001,
+        "se": 0.015364139557944814,
+        "p_holm": 0.04212317358415181,
+        "folds_better": 34,
+        "folds": 59
+      }
+    },
+    "verdict": "G1 CONFIRMED, G2 CONFIRMED"
+  },
+  {
+    "at": "2026-12-08T14:37:01",
+    "name": "breadth 2008-2025",
+    "hypothesis": "breadth",
+    "what": "G1 and G2 on the whole universe (all universe names (the 14 development names included), seen years: not a blind test).",
+    "numbers": {
+      "G1": {
+        "gain": 0.09522046403833716,
+        "se": 0.012673482740845898,
+        "p_holm": 0.00013681414324956363,
+        "folds_better": 59,
+        "folds": 59
+      },
+      "G2": {
+        "gain": 0.03711717061012001,
+        "se": 0.015364139557944814,
+        "p_holm": 0.04212317358415181,
+        "folds_better": 34,
+        "folds": 59
+      }
+    },
+    "verdict": "G1 CONFIRMED, G2 CONFIRMED"
+  },
+  {
+    "at": "2026-12-08T14:52:56",
+    "name": "trade 2008-2025",
+    "hypothesis": "trade",
+    "what": "Straddle books on the breadth forecasts (all universe names (the 14 development names included), seen years: not a blind test).",
+    "numbers": {
+      "primary": {
+        "book": "har_iv+static/cross_section",
+        "cost_level": "medium",
+        "mean_pct": -5.158562608198265,
+        "t_stat": -29.88708435528049,
+        "p_value": 2.8963126041393125e-196
+      },
+      "rank_ic": {
+        "har_iv+static": 0.03551141855586883,
+        "har+static": 0.04667507616518341,
+        "trailing_rv": 0.03760841571694168,
+        "oracle": 0.7567039185634239
+      },
+      "break_even": {
+        "blend": {
+          "none": 0.03551141855586883,
+          "low": 0.13789384108870237,
+          "medium": 0.2427379423400696,
+          "high": 0.3384889687861725
+        },
+        "noise": {
+          "none": 0.0370255201218336,
+          "low": 0.10585370401368635,
+          "medium": 0.21612387428841248,
+          "high": 0.3173597175459379
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-08T16:43:45",
+    "name": "longvol develop",
+    "hypothesis": "longvol",
+    "what": "Walk-forward 2011-2016 of every score and book variant; final models on 2008-2016.",
+    "numbers": {
+      "primary_score": "lgb_ranker",
+      "mean_rank_ic": {
+        "ridge_ranker": 0.04120774095215124,
+        "gap252": 0.021077948616125483,
+        "lgb_ranker": 0.075231397000889,
+        "vol_gap": 0.00748580997279981
+      },
+      "mean_qlike": {
+        "lgb": -3.884117462061633,
+        "har_iv": -3.895860614595627
+      },
+      "books_mean": {
+        "buy_everything": -0.0057413375675355914,
+        "lgb_ranker/quintile": 0.03733686460468623,
+        "lgb_ranker/decile": 0.0283886027930471,
+        "ridge_ranker/quintile": 0.0347710639602356,
+        "ridge_ranker/decile": 0.05107289672605612,
+        "gap252/quintile": -0.010994591289044998,
+        "gap252/decile": -0.010466972303497286,
+        "vol_gap/quintile": -0.016529181031764893,
+        "vol_gap/decile": -0.021110780958913708
+      },
+      "primary_minus_everything": 0.04307820217222181
+    }
+  },
+  {
+    "at": "2026-12-08T17:14:22",
+    "name": "longvol registration",
+    "hypothesis": "longvol",
+    "what": "Claims T2, T1, F1 registered; primary score lgb_ranker.",
+    "numbers": {
+      "sha256": "c31dfe0f8875840128f1871ecdfabd19e7dbf8705936d02c8638f53eef978711",
+      "detectable_mean": {
+        "alpha_0.0500": {
+          "T1": 0.056449608332424975,
+          "T2": 0.026274474523774242
+        },
+        "alpha_0.0167": {
+          "T1": 0.06741934601643851,
+          "T2": 0.03138033976935367
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-08T17:14:30",
+    "name": "longvol started test",
+    "hypothesis": "longvol",
+    "what": "Checks passed; the test data are read next. Run once."
+  },
+  {
+    "at": "2026-12-08T17:16:07",
+    "name": "longvol claims test",
+    "hypothesis": "longvol",
+    "what": "T2, T1, F1 scored on the test period.",
+    "numbers": {
+      "T2": {
+        "mean": 0.03969244504413243,
+        "t": 3.6964374571221286,
+        "p": 0.00010932304583848982,
+        "p_holm": 0.00032796913751546945
+      },
+      "T1": {
+        "mean": 0.003980542121019192,
+        "t": 0.1886589436497301,
+        "p": 0.4251800659395576,
+        "p_holm": 0.8503601318791152
+      },
+      "F1": {
+        "mean": -0.010235194324927779,
+        "t": -1.5735171664383523,
+        "p": 0.9422004417027843,
+        "p_holm": 0.9422004417027843
+      }
+    },
+    "verdict": "T2 CONFIRMED, T1 NOT CONFIRMED, F1 NOT CONFIRMED"
+  },
+  {
+    "at": "2026-12-08T17:16:32",
+    "name": "longvol done test",
+    "hypothesis": "longvol",
+    "what": "The test run, scored once.",
+    "verdict": "T2 CONFIRMED, T1 NOT CONFIRMED, F1 NOT CONFIRMED"
+  },
+  {
+    "at": "2026-12-08T17:16:36",
+    "name": "longvol started confirm",
+    "hypothesis": "longvol",
+    "what": "Checks passed; the confirm data are read next. Run once."
+  },
+  {
+    "at": "2026-12-08T17:17:33",
+    "name": "longvol claims confirm",
+    "hypothesis": "longvol",
+    "what": "T2, T1, F1 scored on the confirm period.",
+    "numbers": {
+      "T2": {
+        "mean": 0.03926445549159381,
+        "t": 4.468351180072939,
+        "p": 3.9412411334866624e-06,
+        "p_holm": 1.1823723400459987e-05
+      },
+      "T1": {
+        "mean": 0.01849745826624903,
+        "t": 1.0472829663991785,
+        "p": 0.14748454490660118,
+        "p_holm": 0.29496908981320236
+      },
+      "F1": {
+        "mean": -0.015625824510473167,
+        "t": -4.5389922092572235,
+        "p": 0.9999971738137925,
+        "p_holm": 0.9999971738137925
+      }
+    },
+    "verdict": "T2 CONFIRMED, T1 NOT CONFIRMED, F1 NOT CONFIRMED"
+  },
+  {
+    "at": "2026-12-08T17:17:56",
+    "name": "longvol done confirm",
+    "hypothesis": "longvol",
+    "what": "The confirm run, scored once.",
+    "verdict": "T2 CONFIRMED, T1 NOT CONFIRMED, F1 NOT CONFIRMED"
+  },
+  {
+    "at": "2026-12-08T18:12:55",
+    "name": "longvol walkforward",
+    "hypothesis": "longvol",
+    "what": "Sequential walk-forward 1998-2025 (sequential walk-forward over seen years: how the design would have run live, not a new test).",
+    "numbers": {
+      "long_top": {
+        "mean": 0.0068181189383393565,
+        "t": 0.5451653289520951
+      },
+      "buy_all": {
+        "mean": -0.028339207953769038,
+        "t": -2.5065499864489813
+      },
+      "short_bottom": {
+        "mean": -0.0027997299509235044,
+        "t": -0.2406315265440311
+      },
+      "sell_all": {
+        "mean": -0.03584589023006684,
+        "t": -3.112636598053046
+      },
+      "long_short": {
+        "mean": 0.0020091944937079245,
+        "t": 0.48241661013362547
+      },
+      "long_top_minus_buy_all": {
+        "mean": 0.03515732689210839,
+        "t": 6.425808858385245
+      },
+      "short_bottom_minus_sell_all": {
+        "mean": 0.03304616027914333,
+        "t": 7.41020223248177
+      }
+    }
+  },
+  {
+    "at": "2026-12-08T20:45:03",
+    "name": "cost study registration",
+    "hypothesis": "costs",
+    "what": "Design written before the run (exploratory: every year has been seen by the registered tests and the walk-forward).",
+    "numbers": {
+      "variants": 12
+    }
+  },
+  {
+    "at": "2026-12-08T21:25:55",
+    "name": "cost study started",
+    "hypothesis": "costs",
+    "what": "Registration matched and the rebuilt walk-forward is the saved one; the 12 variants are priced next. Run once."
+  },
+  {
+    "at": "2026-12-08T21:26:34",
+    "name": "cost study",
+    "hypothesis": "costs",
+    "what": "12 cost variants of the walk-forward's long book (exploratory: every year has been seen by the registered tests and the walk-forward).",
+    "numbers": {
+      "daily/all": {
+        "mean": -0.029109711532439464,
+        "t": -3.423902458343574,
+        "p_holm": 1.0
+      },
+      "daily/tight_half": {
+        "mean": -0.016362621749721192,
+        "t": -1.7491903095752508,
+        "p_holm": 1.0
+      },
+      "weekly/all": {
+        "mean": 0.006818118938339354,
+        "t": 0.5451653289520948,
+        "p_holm": 1.0
+      },
+      "weekly/tight_half": {
+        "mean": 0.015963046160800968,
+        "t": 1.1624858129309812,
+        "p_holm": 1.0
+      },
+      "every_10/all": {
+        "mean": -0.0013712259758082391,
+        "t": -0.10152532138309649,
+        "p_holm": 1.0
+      },
+      "every_10/tight_half": {
+        "mean": -0.00025862475447637785,
+        "t": -0.016772836354218775,
+        "p_holm": 1.0
+      },
+      "every_21/all": {
+        "mean": -0.0007685748320482568,
+        "t": -0.037660017776367447,
+        "p_holm": 1.0
+      },
+      "every_21/tight_half": {
+        "mean": 0.007200293570105343,
+        "t": 0.313415668176326,
+        "p_holm": 1.0
+      },
+      "band_0.10/all": {
+        "mean": -0.026734067987198056,
+        "t": -3.1181432806671494,
+        "p_holm": 1.0
+      },
+      "band_0.10/tight_half": {
+        "mean": -0.013642906511773916,
+        "t": -1.4547195526069974,
+        "p_holm": 1.0
+      },
+      "band_0.20/all": {
+        "mean": -0.022278681404539587,
+        "t": -2.512551980929856,
+        "p_holm": 1.0
+      },
+      "band_0.20/tight_half": {
+        "mean": -0.011721267290158557,
+        "t": -1.2074765601813389,
+        "p_holm": 1.0
+      }
+    }
+  },
+  {
+    "at": "2026-12-08T22:50:39",
+    "name": "explore v8",
+    "hypothesis": "exploration",
+    "what": "76 books over 2 tenors (exploratory, not registered: every year has been seen; judge by t >= 3 or Holm over the whole family).",
+    "numbers": {
+      "count": 76,
+      "cleared": []
+    }
+  },
+  {
+    "at": "2026-12-09T00:35:12",
+    "name": "dispersion v8",
+    "hypothesis": "exploration",
+    "what": "12 hedged and risk-sized books (exploratory, not registered: every year has been seen; judge by t >= 3 or Holm over the whole family).",
+    "numbers": {
+      "equal/none/all": {
+        "mean": 0.01161813093505765,
+        "t": 0.6943759280089935
+      },
+      "equal/beta/all": {
+        "mean": 0.01950166474502913,
+        "t": 1.5129652738225234
+      },
+      "equal/vega/all": {
+        "mean": 0.029856336543898448,
+        "t": 2.751836903095323
+      },
+      "risk/none/all": {
+        "mean": 0.009592206401090287,
+        "t": 0.5736840174500002
+      },
+      "risk/beta/all": {
+        "mean": 0.01724058724877481,
+        "t": 1.3312354022311979
+      },
+      "risk/vega/all": {
+        "mean": 0.027905404143039683,
+        "t": 2.5309342832451516
+      },
+      "equal/none/tight_half": {
+        "mean": 0.018928748439467118,
+        "t": 1.0681416614239674
+      },
+      "equal/beta/tight_half": {
+        "mean": 0.026637513722803534,
+        "t": 1.9007299845788495
+      },
+      "equal/vega/tight_half": {
+        "mean": 0.03859692454986265,
+        "t": 3.152634614509702
+      },
+      "risk/none/tight_half": {
+        "mean": 0.018282360889808405,
+        "t": 1.0413071701299603
+      },
+      "risk/beta/tight_half": {
+        "mean": 0.025564983180085293,
+        "t": 1.8258584007877872
+      },
+      "risk/vega/tight_half": {
+        "mean": 0.03826281872874728,
+        "t": 3.087317268914969
+      }
+    }
+  },
+  {
+    "at": "2026-12-09T00:49:04",
+    "name": "earnings v8",
+    "hypothesis": "exploration",
+    "what": "16 books with earnings features (exploratory, not registered: every year has been seen; judge by t >= 3 or Holm over the whole family; the 'actual' model uses announcement dates before they were known).",
+    "numbers": {
+      "rank_ic": {
+        "base": 0.0869326222787278,
+        "projected": 0.08582909343230409,
+        "actual": 0.0919497776258317
+      },
+      "books": {
+        "base/all/top10": {
+          "mean": 0.016558268623922023,
+          "t": 1.197229852522408
+        },
+        "base/all/top20": {
+          "mean": 0.006818118938339357,
+          "t": 0.5451653289520951
+        },
+        "projected/all/top10": {
+          "mean": 0.021929283209022935,
+          "t": 1.5904442123885119
+        },
+        "projected/all/top20": {
+          "mean": 0.017323630736085914,
+          "t": 1.3155988424632559
+        },
+        "actual/all/top10": {
+          "mean": 0.029753652173061466,
+          "t": 2.1515914656802537
+        },
+        "actual/all/top20": {
+          "mean": 0.023213250569197538,
+          "t": 1.8322413327544294
+        },
+        "base/all/avoid_projected": {
+          "mean": 0.013314879630881809,
+          "t": 0.8870182538136612
+        },
+        "base/all/only_projected": {
+          "mean": 0.006665784103554761,
+          "t": 0.39197944620917674
+        },
+        "base/tight_half/top10": {
+          "mean": 0.01588524783072779,
+          "t": 0.9971536294945825
+        },
+        "base/tight_half/top20": {
+          "mean": 0.015963046160800968,
+          "t": 1.1624858129309812
+        },
+        "projected/tight_half/top10": {
+          "mean": 0.02666458939493208,
+          "t": 1.6176035772025932
+        },
+        "projected/tight_half/top20": {
+          "mean": 0.02400006598865799,
+          "t": 1.7217004639265856
+        },
+        "actual/tight_half/top10": {
+          "mean": 0.029603988731232794,
+          "t": 1.9186278402547563
+        },
+        "actual/tight_half/top20": {
+          "mean": 0.021397443111777513,
+          "t": 1.6197584937160576
+        },
+        "base/tight_half/avoid_projected": {
+          "mean": 0.021290306727171436,
+          "t": 1.3041254900369823
+        },
+        "base/tight_half/only_projected": {
+          "mean": 0.0020147824707825663,
+          "t": 0.09974218355215123
+        }
+      }
+    }
+  },
+  {
+    "at": "2026-12-09T01:05:40",
+    "name": "dispersion v8",
+    "hypothesis": "exploration",
+    "what": "18 hedged and risk-sized books (exploratory, not registered: every year has been seen; judge by t >= 3 or Holm over the whole family).",
+    "numbers": {
+      "equal/none/all": {
+        "mean": 0.01161813093505765,
+        "t": 0.6943759280089935
+      },
+      "equal/beta/all": {
+        "mean": 0.01950166474502913,
+        "t": 1.5129652738225234
+      },
+      "equal/vega/all": {
+        "mean": 0.029856336543898448,
+        "t": 2.751836903095323
+      },
+      "risk/none/all": {
+        "mean": 0.009592206401090287,
+        "t": 0.5736840174500002
+      },
+      "risk/beta/all": {
+        "mean": 0.01724058724877481,
+        "t": 1.3312354022311979
+      },
+      "risk/vega/all": {
+        "mean": 0.027905404143039683,
+        "t": 2.5309342832451516
+      },
+      "everything/none/all": {
+        "mean": -0.028674021304887394,
+        "t": -1.882038732113966
+      },
+      "everything/beta/all": {
+        "mean": -0.020347642413692957,
+        "t": -2.157568703804783
+      },
+      "everything/vega/all": {
+        "mean": -0.011452549943509213,
+        "t": -1.2829706802735301
+      },
+      "equal/none/tight_half": {
+        "mean": 0.018928748439467118,
+        "t": 1.0681416614239674
+      },
+      "equal/beta/tight_half": {
+        "mean": 0.026637513722803534,
+        "t": 1.9007299845788495
+      },
+      "equal/vega/tight_half": {
+        "mean": 0.03859692454986265,
+        "t": 3.152634614509702
+      },
+      "risk/none/tight_half": {
+        "mean": 0.018282360889808405,
+        "t": 1.0413071701299603
+      },
+      "risk/beta/tight_half": {
+        "mean": 0.025564983180085293,
+        "t": 1.8258584007877872
+      },
+      "risk/vega/tight_half": {
+        "mean": 0.03826281872874728,
+        "t": 3.087317268914969
+      },
+      "everything/none/tight_half": {
+        "mean": -0.0137887994118158,
+        "t": -0.8563632639253287
+      },
+      "everything/beta/tight_half": {
+        "mean": -0.005872577221626268,
+        "t": -0.5837547156822995
+      },
+      "everything/vega/tight_half": {
+        "mean": 0.0044037803179613555,
+        "t": 0.4794279777696302
+      }
+    }
+  },
+  {
+    "at": "2026-12-09T01:34:51",
+    "name": "dispersion v8",
+    "hypothesis": "exploration",
+    "what": "18 hedged and risk-sized books (exploratory, not registered: every year has been seen; judge by t >= 3 or Holm over the whole family).",
+    "numbers": {
+      "equal/none/all": {
+        "mean": 0.01161813093505765,
+        "t": 0.6943759280089935
+      },
+      "equal/beta/all": {
+        "mean": 0.01950166474502913,
+        "t": 1.5129652738225234
+      },
+      "equal/vega/all": {
+        "mean": 0.029856336543898448,
+        "t": 2.751836903095323
+      },
+      "risk/none/all": {
+        "mean": 0.009592206401090287,
+        "t": 0.5736840174500002
+      },
+      "risk/beta/all": {
+        "mean": 0.01724058724877481,
+        "t": 1.3312354022311979
+      },
+      "risk/vega/all": {
+        "mean": 0.027905404143039683,
+        "t": 2.5309342832451516
+      },
+      "everything/none/all": {
+        "mean": -0.028674021304887394,
+        "t": -1.882038732113966
+      },
+      "everything/beta/all": {
+        "mean": -0.020347642413692957,
+        "t": -2.157568703804783
+      },
+      "everything/vega/all": {
+        "mean": -0.011452549943509213,
+        "t": -1.2829706802735301
+      },
+      "equal/none/tight_half": {
+        "mean": 0.018928748439467118,
+        "t": 1.0681416614239674
+      },
+      "equal/beta/tight_half": {
+        "mean": 0.026637513722803534,
+        "t": 1.9007299845788495
+      },
+      "equal/vega/tight_half": {
+        "mean": 0.03859692454986265,
+        "t": 3.152634614509702
+      },
+      "risk/none/tight_half": {
+        "mean": 0.018282360889808405,
+        "t": 1.0413071701299603
+      },
+      "risk/beta/tight_half": {
+        "mean": 0.025564983180085293,
+        "t": 1.8258584007877872
+      },
+      "risk/vega/tight_half": {
+        "mean": 0.03826281872874728,
+        "t": 3.087317268914969
+      },
+      "everything/none/tight_half": {
+        "mean": -0.0137887994118158,
+        "t": -0.8563632639253287
+      },
+      "everything/beta/tight_half": {
+        "mean": -0.005872577221626268,
+        "t": -0.5837547156822995
+      },
+      "everything/vega/tight_half": {
+        "mean": 0.0044037803179613555,
+        "t": 0.4794279777696302
+      }
+    }
+  }
+]

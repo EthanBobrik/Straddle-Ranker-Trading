@@ -1,0 +1,159 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║  SurfaceAlpha — Backtest & Portfolio Overlay Configuration  ║
+# ║  Trading overlay rules, regime sizing, transaction costs    ║
+# ╚══════════════════════════════════════════════════════════════╝
+
+# ── Volatility targeting ──
+# w_t = min(w_max, sigma_target / y_hat_sigma_t)
+vol_targeting:
+  sigma_target: 0.30              # annualized target vol (30%) — allows leverage in quiet regimes (bull_quiet sigma_hat ~21% → w ~1.42)
+  w_max: 1.5                     # max weight (150% leverage cap)
+  w_min: -0.5                     # min weight — allows short up to 50%; beta-weighted per symbol
+
+# ── Regime gating ──
+# w_t = w_t * (1 - p_crisis)
+regime_gating:
+  enabled: false               # model p_crisis systematically ~0.31 even in bull_quiet; killing weights
+  crisis_regimes:
+    - bear_volatile
+    - sideways_volatile
+
+# ── Six-regime position sizing (from PDR) ──
+regime_rules:
+  bull_quiet:
+    position_size: 1.0            # 100% — w_max=1.0 prevents leverage; no extra reduction needed
+    atr_stop_multiplier: 2.0      # 1.5-2x ATR
+    strategy_note: "trend-following, let profits run"
+
+  bull_volatile:
+    position_size: 0.375          # 37.5% — net-negative return days; reduce exposure beyond vol targeting
+    atr_stop_multiplier: 2.5      # 2-3x ATR
+    strategy_note: "momentum can work, survive swings"
+
+  bear_quiet:
+    position_size: 0.25           # 25% — higher sigma_target levers this low-Sharpe regime; cut to offset
+    atr_stop_multiplier: 2.0      # 1.5-2x ATR
+    strategy_note: "slow decline; quarter position — leverage would add vol with no return at Sharpe ~0.04"
+
+  bear_volatile:
+    position_size: -0.20          # 20% short base; scaled by beta in backtest_engine (beta=1.5 → -0.30); VIX breaker exits at VIX>=40
+    atr_stop_multiplier: 3.0      # 3x+ ATR
+    strategy_note: "short equity; beta-weighted per symbol; model prob gate must be ≥0.40"
+
+  sideways_quiet:
+    position_size: 1.0            # 100% — Sharpe +0.671 in data; don't cut positive-alpha regime
+    atr_stop_multiplier: 1.5      # tight at S/R
+    strategy_note: "mean-reversion, fade extremes"
+
+  sideways_volatile:
+    position_size: 0.0            # DO NOT TRADE
+    atr_stop_multiplier: 0.0
+    strategy_note: "step aside entirely, no edge"
+
+# ── VIX circuit breaker ──
+# Forces w=0.0 for all symbols when VIX spikes above threshold.
+# Protects against COVID-style distribution shifts (fold 7 qlike=+7.77).
+vix_circuit_breaker:
+  enabled: true
+  threshold: 40.0               # VIX >= 40 → force flat regardless of regime
+
+# ── Short overlay gate ──
+# When position_size < 0 (bear_volatile), the model's bear_volatile probability
+# must exceed this threshold for the short to fire. Otherwise goes flat.
+# Prevents rule-based regime misfires from triggering uninconfident shorts.
+short_overlay:
+  model_prob_gate: 0.40           # require P(bear_volatile) >= 0.40 from model
+  use_model_argmax: true          # short when model argmax == bear_volatile (ignores gate)
+
+# ── Tail-probability hedge ──
+# Continuous short overlay driven by the model's tail_prob output.
+# When tail_prob > threshold, adds short proportional to the excess probability.
+# w_hedge = max_short * (tail_prob - threshold) / (1 - threshold)
+# The more negative of w_hedge and regime w is taken (both can be active).
+tail_hedge:
+  enabled: false                  # toggle independently from bear_volatile short
+  threshold: 0.50                 # tail_prob must exceed this to trigger hedge
+  max_short: -0.30                # max short at tail_prob=1.0
+
+# ── Beta-weighted short sizing ──
+# Applied when position_size < 0 (bear_volatile).
+# Scales the base short by each symbol's rolling 60d beta vs SPY.
+# Symbols below min_beta_to_short go flat — avoids shorting counter-cyclical names (XOM).
+beta_short:
+  enabled: true
+  window: 60                    # rolling beta window in trading days
+  min_beta_to_short: 1.0        # beta < 1.0 → flat (not shorted)
+  max_beta_multiplier: 2.0      # cap individual short at 2× base position_size
+
+# ── ADX override (from PDR) ──
+# ADX < threshold + expanding volatility → reduce by 50%
+adx_override:
+  enabled: true
+  adx_threshold: 20
+  size_reduction: 0.5
+
+# ── Ensemble confidence scaling (Phase 7) ──
+# w_t = w_t * 1/(1 + ensemble_std)
+confidence_scaling:
+  enabled: false
+
+# ── Transaction costs ──
+costs:
+  transaction_cost_bps: 5         # 5 bps per side
+  slippage_bps: 2                 # 2 bps per trade
+  # Round-trip total = 2 * (5 + 2) = 14 bps
+
+# ── Rebalancing ──
+rebalance:
+  frequency: daily                # "daily" or "weekly"
+  min_trade_threshold: 0.02       # skip if |delta_w| < 2%
+
+# ── Regime identification indicators ──
+# Used by regime_rules.py for rule-based classification
+regime_identification:
+  # Trend direction
+  ma_period: 200
+  # Trend strength (ADX)
+  adx_period: 14
+  adx_thresholds:
+    no_trend: 20
+    tradeable: 25
+    extreme: 50
+  # Volatility state: ATR_short / ATR_long
+  atr_short_period: 10
+  atr_long_period: 50
+  atr_ratio_thresholds:
+    quiet: 0.75
+    normal_low: 0.75
+    normal_high: 1.25
+    volatile: 1.25
+  # VIX thresholds (broad equity)
+  vix_thresholds:
+    low: 15
+    normal: 20
+    elevated: 25
+    extreme: 30
+
+# ── Benchmark strategies for comparison ──
+benchmarks:
+  buy_and_hold: true              # w = 1.0 always
+  inverse_vol: true               # 1/trailing_RV targeting (no model)
+  constant_vol_target: true       # vol-target using trailing RV only
+
+# ── Evaluation ──
+evaluation:
+  trading_days_per_year: 252
+  risk_free_rate: 0.0             # or use actual rate from market_state
+
+# ── Forecast calibration (log-space constant offset) ──
+# rv_calibrated = intercept + slope * rv_pred
+# MZ linear (slope=1.738) over-corrects: driven by COVID fold outlier, it
+# pushes sigma_hat to 1.86% in normal regimes → weight always capped at w_max.
+# Constant shift (slope=1.0) preserves prediction ordering and reduces
+# sigma_hat by exp(intercept). With intercept=-0.78:
+#   sigma_hat_new ≈ sigma_hat_old × 0.46 → ~15.5% in bull_quiet
+#   avg_weight → ~0.65 (up from 0.298, vs 1.5 capped with MZ linear)
+calibration:
+  enabled: true
+  intercept: -0.05        # minimal shift: exp(-0.05)=0.95, sigma_hat ~16.2% → implied_weight ~0.62 (ideal 0.618)
+  slope: 1.0              # no slope stretch; pre-cal bull_quiet sigma was already ~17% (actual 19.8%)
